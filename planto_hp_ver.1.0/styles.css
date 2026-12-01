@@ -451,3 +451,9 @@ a.biz-card:hover .arrow{ transform:translateX(5px); }
 @media (min-width:901px){ .hero-line-track{ width:90px; } }
 .member-photo{ flex:none; width:120px; height:120px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 1.5px var(--navy), 0 0 0 6px var(--bg); }
 @media (max-width:560px){ .member{ flex-direction:column; } .member-photo{ width:104px; height:104px; } }
+
+/* 沿革リード・単独お問い合わせ・空eyebrow */
+.history-lead{ max-width:720px; margin:0 0 36px; font-size:14.5px; line-height:1.95; color:var(--body); }
+.talk-grid.talk-solo{ grid-template-columns:1fr; justify-items:center; text-align:center; max-width:720px; }
+.talk-grid.talk-solo .talk-copy > div{ justify-content:center; }
+.hero-eyebrow:empty{ display:none; }
