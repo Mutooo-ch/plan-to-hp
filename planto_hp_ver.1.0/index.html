@@ -36,25 +36,22 @@
         <div class="hero-inner">
       <p class="hero-eyebrow" id="heroEyebrow"></p>
       <h1 id="heroHeadline">
-        <span class="hero-line"><span class="l l1">関わるすべての人の</span></span>
-        <span class="hero-line"><span class="l l2">「配慮あるわがまま」を、</span></span>
-        <span class="hero-line"><span class="l l3">企画から実行までやり切る。</span></span>
+        <span class="hero-line"><span class="l l1">関わる人たちの</span></span>
+        <span class="hero-line"><span class="l l2">配慮あるわがままを</span></span>
+        <span class="hero-line"><span class="l l3">叶え続ける</span></span>
       </h1>
-      <p class="hero-sub" id="heroSub">HR、AI×マーケティング、メディア、自社プロダクト。toBとtoCの枠を超えて、企画・設計から実行まで一気通貫で形にします。</p>
+      <p class="hero-sub" id="heroSub"></p>
     </div>
     <div class="hero-bottom">
       <div style="display:flex; gap:14px; flex-wrap:wrap;">
         <a class="btn btn-primary" id="heroCtaPrimary" href="about.html">会社概要を見る</a>
-        <a class="btn btn-ghost" id="heroCtaSecondary" href="business.html">事業内容を見る</a>
       </div>
       <span class="scroll-cue">SCROLL</span>
     </div>
     <div class="hero-nav" id="heroNav"></div>
   </section>
 
-  <div class="marquee"><div class="marquee-track">
-    <span>企画から、実行まで。</span><span>PLAN TO, INC.</span><span>「配慮あるわがまま」を叶え続ける。</span><span>企画から、実行まで。</span><span>PLAN TO, INC.</span><span>「配慮あるわがまま」を叶え続ける。</span>
-  </div></div>
+  <!-- 各サービスのブランドロゴが揃ったら、ここにロゴを横並びで表示する -->
 
   <section class="sec">
     <div class="wrap">
@@ -104,21 +101,21 @@
 
 <script>
 var HERO_VARIANTS = [
-  { eyebrow:"",
-    img:"assets/about-tokyo.jpg",
-    lines:["関わるすべての人の","「配慮あるわがまま」を、","企画から実行までやり切る。"],
-    sub:"HR、AI×マーケティング、メディア、自社プロダクト。toBとtoCの枠を超えて、企画・設計から実行まで一気通貫で形にします。",
-    primary:{label:"会社概要を見る", href:"about.html"}, secondary:{label:"事業内容を見る", href:"business.html"} },
-  { eyebrow:"Business 01 — HR",
-    img:"assets/biz-hr.jpg",
-    lines:["組織の「できない」を、","「できる」に変える。"],
-    sub:"組織と人事のプロとして、組織戦略から採用支援、人事部の立ち上げ・内製化まで一気通貫でご支援。これまで30社以上の企業に伴走してきました。",
-    primary:{label:"HR事業を見る", href:"business.html#d-hr"}, secondary:{label:"お問い合わせ", href:"contact.html?type=hr"} },
-  { eyebrow:"Business 02 — AI × Marketing",
-    img:"https://images.unsplash.com/photo-1686061592689-312bbfb5c055?auto=format&fit=crop&w=1200&q=75",
-    lines:["伝える力を、","仕組みに変える。"],
-    sub:"まず自社で試し、成果が出た仕組みを企業へ。SNS運用の自動化から運用伴走・内製化支援まで、AI×マーケティングで企業の発信を支えます。",
-    primary:{label:"AI×マーケティングを見る", href:"business.html#d-marketing"}, secondary:{label:"お問い合わせ", href:"contact.html?type=marketing"} }
+  { img:"assets/about-tokyo.jpg",
+    lines:["関わる人たちの","配慮あるわがままを","叶え続ける"],
+    primary:{label:"会社概要を見る", href:"about.html"} },
+  { img:"assets/biz-hr.jpg", name:true,
+    lines:["AI × HR"],
+    sub:"組織と人事のプロとして、経営・事業・組織・採用・教育まで一気通貫で伴走します。",
+    primary:{label:"HR事業を見る", href:"business.html#d-hr"} },
+  { img:"https://images.unsplash.com/photo-1686061592689-312bbfb5c055?auto=format&fit=crop&w=1200&q=75", name:true,
+    lines:["AI × Marketing"],
+    sub:"まず自社で試し、成果が出た仕組みを企業へ。SNS運用の自動化から運用伴走・内製化まで支えます。",
+    primary:{label:"AI×マーケティングを見る", href:"business.html#d-marketing"} },
+  { img:"assets/about-ride.jpg", name:true,
+    lines:["AI × Development"],
+    sub:"メンバーの経験を掛け合わせて、新しいサービスや事業づくりをご一緒します。",
+    primary:{label:"事業開発を見る", href:"business.html#d-dev"} }
 ];
 
 var heroIndex = 0;
@@ -152,16 +149,15 @@ function paintHero(v){
   var h1El = document.getElementById('heroHeadline');
   var subEl = document.getElementById('heroSub');
   var pEl = document.getElementById('heroCtaPrimary');
-  var sEl = document.getElementById('heroCtaSecondary');
-  eyebrowEl.textContent = v.eyebrow;
+  eyebrowEl.textContent = v.eyebrow || '';
+  h1El.classList.toggle('hero-name', !!v.name);
   h1El.innerHTML = v.lines.map(function(line, i){
     return '<span class="hero-line"><span class="l l' + (i+1) + '">' + line + '</span></span>';
   }).join('');
-  subEl.textContent = v.sub;
+  subEl.textContent = v.sub || '';
   var im = document.getElementById('heroImg'); if(im && v.img){ im.src = v.img; }
   pEl.textContent = v.primary.label; pEl.href = v.primary.href;
-  sEl.textContent = v.secondary.label; sEl.href = v.secondary.href;
-  [pEl, sEl].forEach(function(a){ var ext = /^https?:/.test(a.getAttribute('href')); if(ext){ a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } });
+  [pEl].forEach(function(a){ var ext = /^https?:/.test(a.getAttribute('href')); if(ext){ a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } });
 }
 
 function setHero(index, userTriggered){

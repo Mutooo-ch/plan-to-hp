@@ -481,3 +481,8 @@ footer{ background:#fff; color:var(--body-light); border-top:1px solid var(--lin
 .biz-cases-label{ font-size:12px; letter-spacing:.1em; font-weight:700; color:var(--gold-deep); margin:22px 0 4px; }
 .biz-cases-label + .biz-services{ margin-bottom:10px; }
 .biz-cases-note{ font-size:13px; color:var(--body); margin:0 0 28px; }
+
+/* ファーストビュー：事業名スライド */
+.hero-sub:empty{ display:none; }
+.hero h1.hero-name{ font-family:"Shippori Mincho",serif; font-size:clamp(38px,5vw,76px); line-height:1.15; letter-spacing:.01em; }
+@media (min-width:600px){ .hero h1.hero-name{ white-space:nowrap; } }
