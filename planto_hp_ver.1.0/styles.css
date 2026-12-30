@@ -486,3 +486,11 @@ footer{ background:#fff; color:var(--body-light); border-top:1px solid var(--lin
 .hero-sub:empty{ display:none; }
 .hero h1.hero-name{ font-family:"Shippori Mincho",serif; font-size:clamp(38px,5vw,76px); line-height:1.15; letter-spacing:.01em; }
 @media (min-width:600px){ .hero h1.hero-name{ white-space:nowrap; } }
+
+.biz-figure{ margin:56px 0 0; }
+.biz-figure img{ width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:6px; }
+.biz-figure figcaption{ margin-top:10px; font-size:12px; color:var(--body-light); text-align:center; }
+.biz-grid.biz-grid-solo{ grid-template-columns:1fr; }
+.biz-grid-solo + .wrap .biz-figure{ margin-top:36px; }
+.biz-figure-cta{ margin-top:28px; text-align:center; }
+.biz-grid-solo .biz-tagline{ margin-bottom:0; }
