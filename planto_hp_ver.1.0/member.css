@@ -11,6 +11,7 @@ a{color:inherit}
 .org.logo a{display:inline-block;border:0}
 .org.logo img{display:block;width:176px;height:auto}
 .hero .mark{position:absolute;right:max(-125px,calc(50% - 400px));top:-34px;width:clamp(210px,40vw,300px);height:auto;opacity:.3;pointer-events:none}
+main>p:empty{display:none}
 main{max-width:560px;margin:-64px auto 0;padding:0 16px 48px;position:relative}
 .avatar{width:128px;height:128px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--accent);color:var(--accentInk);font-size:48px;font-weight:900;border:5px solid var(--bg);overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}

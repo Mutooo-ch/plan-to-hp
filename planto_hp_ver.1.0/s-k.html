@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>S.K｜株式会社Plan to</title>
+<meta name="description" content="株式会社Plan to S.Kのページ">
+<meta property="og:title" content="S.K｜株式会社Plan to">
+<meta property="og:description" content="メンバーのページ">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://plan-to.com/s-k">
+<meta property="og:image" content="https://plan-to.com/assets/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="member.css">
+</head>
+<body>
+<!--
+  メンバーのリンクページ（公開URL: https://plan-to.com/s-k 。名刺のQRコードで使うので、ファイル名を変えない）
+  ■ 編集するのは下の profile の中身だけ。見た目は全員共通で member.css、表示の仕組みは member.js にあります。
+  ■ links の項目
+      label 名前 / sub 小さい説明 / url 飛び先（空なら表示されない）
+      email メールアドレス / tel 電話番号 / note 電話の下の注意書き
+      icon  web mail tel x line linkedin facebook instagram twitch tiktok youtube media note other
+  ■ career の項目
+      when 時期 / what 会社・役割 / text 内容 / now 今も続くものは true
+  ■ theme で配色を変えられます。avatar は画像の場所（空なら initial の文字）。
+-->
+<script type="application/json" id="profile">
+{
+  "company": {
+    "name": "株式会社Plan to",
+    "url": "https://plan-to.com"
+  },
+  "name": "S.K",
+  "kana": "",
+  "initial": "S",
+  "role": "",
+  "publicUrl": "https://plan-to.com/s-k",
+  "avatar": "assets/member-koala.svg",
+  "logo": "assets/member-logo.png",
+  "mark": "assets/member-mark.png",
+  "bio": "",
+  "theme": {
+    "band": "#dcebf7",
+    "bandInk": "#152348",
+    "bg": "#f5f9f6",
+    "ink": "#1c2f2a",
+    "accent": "#3a7a5c",
+    "card": "#ffffff",
+    "line": "rgba(28,47,42,.14)"
+  },
+  "groups": [
+    {
+      "title": "会社",
+      "links": [
+        {
+          "label": "株式会社Plan to",
+          "sub": "会社ホームページ",
+          "url": "https://plan-to.com",
+          "icon": "mark"
+        }
+      ]
+    },
+    {
+      "title": "とうぷら",
+      "links": [
+        {
+          "label": "とうぷら Webサイト",
+          "sub": "東京のおでかけプランメディア",
+          "url": "https://toupura.com/",
+          "icon": "media"
+        },
+        {
+          "label": "とうぷら Instagram",
+          "sub": "@plantotokyo",
+          "url": "https://www.instagram.com/plantotokyo/",
+          "icon": "instagram"
+        },
+        {
+          "label": "とうぷら TikTok",
+          "sub": "@plantotokyo",
+          "url": "https://www.tiktok.com/@plantotokyo",
+          "icon": "tiktok"
+        },
+        {
+          "label": "とうぷら YouTube",
+          "url": "https://www.youtube.com/channel/UCToknflE-whTY1Cu3oUFo2g",
+          "icon": "youtube"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<header class="hero">
+  <svg class="deco" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><circle cx="40" cy="40" r="90" fill="var(--accent)"/><circle cx="380" cy="260" r="130" fill="var(--accent)"/><circle cx="330" cy="40" r="22" fill="var(--bandInk)"/></svg>
+  <p class="org" id="org"></p>
+</header>
+<main>
+  <div class="avatar" id="avatar"></div>
+  <h1 id="name"></h1>
+  <p class="kana" id="kana"></p>
+  <p class="role" id="role"></p>
+  <p class="bio" id="bio"></p>
+  <div id="groups"></div>
+  <footer id="foot"></footer>
+</main>
+<script src="member.js"></script>
+</body>
+</html>
