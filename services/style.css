@@ -84,3 +84,7 @@ article section{margin-top:52px;max-width:46em}article section h2,.oth h2{font-s
 main{overflow-x:clip}
 .flow h3{font-size:clamp(20px,1.75vw,24px)}
 body[data-m=marketing] .wheel li:not(.on){opacity:.42}
+
+.lines h3 em{font-style:normal;color:var(--c)}.note{margin-top:22px;font-size:14px;color:#4a5265}
+.ex{width:100%;border-collapse:collapse;text-align:left}.ex th{font-size:14px;color:#4a5265;padding:0 20px 12px 0}.ex td{border-top:1px solid var(--line);padding:18px 20px 18px 0;vertical-align:top}.ex td:first-child{font-weight:700;white-space:nowrap}.ex td:nth-child(2){white-space:nowrap}
+@media(max-width:800px){.ex thead{display:none}.ex tr{display:block;border-top:1px solid var(--line);padding:16px 0}.ex td{display:inline;border:0;padding:0}.ex td:nth-child(2)::before{content:"／"}.ex td:last-child{display:block;margin-top:4px;color:#4a5265}}
