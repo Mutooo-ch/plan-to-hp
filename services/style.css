@@ -82,3 +82,4 @@ article section{margin-top:52px;max-width:46em}article section h2,.oth h2{font-s
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .cx,.js .rv{opacity:1;filter:none;transform:none}.js .dr svg *{stroke-dashoffset:0}.mq{overflow-x:auto}}
 .wheel li{text-shadow:0 2px 26px rgba(6,8,15,.5)}body[data-m=media]{--dark:#33091a}body[data-m=media] .stack li:nth-child(2) .sc{background:linear-gradient(120deg,#c2361f,#b35900)}
 main{overflow-x:clip}
+body[data-m=marketing] .wheel li:not(.on){opacity:.42}
