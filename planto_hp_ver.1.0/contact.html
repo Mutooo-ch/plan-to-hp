@@ -82,6 +82,36 @@
   if(m && sel && map[m[1]] !== undefined){ sel.selectedIndex = map[m[1]]; }
 })();
 </script>
+<script>
+(function(){
+  var form = document.querySelector('form[name="contact"]');
+  if(!form || !window.fetch) return;
+  var btn = form.querySelector('button[type="submit"]');
+  var label = btn.textContent;
+  var note = document.createElement('p');
+  note.setAttribute('role','alert');
+  note.hidden = true;
+  form.appendChild(note);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    note.hidden = true;
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+    fetch(form.action, {method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d.success) throw new Error(d.message);
+        location.href = 'thanks.html';
+      })
+      .catch(function(){
+        note.textContent = '送信できませんでした。お手数ですが、info@plan-to.com までメールでご連絡ください。';
+        note.hidden = false;
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+  });
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
