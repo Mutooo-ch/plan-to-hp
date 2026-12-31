@@ -1,7 +1,8 @@
+@font-face{ font-family:Urbanist; font-weight:700 900; font-display:swap; src:url(/assets/urbanist.woff2) format("woff2"); }
 /* メンバーのリンクページ（plan-to.com/姓-名）共通の見た目 */
 :root{color-scheme:light;--bg:#f6f4ef;--ink:#13233a;--accent:#e8542f;--band:#13233a;--bandInk:#fff;--accentInk:#fff;--card:#fff;--line:rgba(19,35,58,.14)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "LINE Seed JP","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 a{color:inherit}
 .hero{background:var(--band);color:var(--bandInk);padding:56px 20px 88px;position:relative;overflow:hidden;text-align:center}
 .hero .deco{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
@@ -48,3 +49,5 @@ footer .pu{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-conten
 footer .pu b{overflow-wrap:anywhere}
 footer .c{opacity:.6}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+h1,h2,h3{font-family:Urbanist,"LINE Seed JP","Hiragino Sans",sans-serif}
