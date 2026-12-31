@@ -33,7 +33,7 @@ for k,p in P.items():
 <meta name="robots" content="noindex, nofollow"><title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="/assets/favicon.png">
 <script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css"><style>:root{{--c:{p["c"]};--c2:{p["c2"]};--c3:{p["c3"]};--cta:{p["cta"]}}}</style></head><body data-m="{k}">
 <header class="bar"><div class="top"><a class="mark" href="{r}#top"><img src="/assets/logo.png" alt="Plan to {p["word"]}" width="{LS[0]}" height="{LS[1]}" style="--w:{LS[0]}"></a><nav>{n}</nav><a class="hc" href="{r}#contact">相談する</a></div></header>
 {main}
@@ -88,7 +88,7 @@ for k,p in P.items():
       o=[x for x in cases if x is not c][:3]; L=c.get("link")
       m=f'<main id="top" class="subp"><div class="wrap">'+crumb('<a href="/case/">事例</a> › '+c["name"])+f'<article><div class="ch"><div><p class="tag">{c["tag"]}{SM if c.get("sample") else ""}</p><h1>{c["title"]}</h1><p class="lead">{c["summary"]}</p><dl>'+"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a,b in c["facts"])+'</dl>'+(f'<a class="btn ln" href="{L[0]}">{L[1]}</a>' if L else "")+f'</div>{thumb(c,"bigp")}</div>'+"".join(f'<section><h2>{a}</h2><p>{b}</p></section>' for a,b in c["secs"])+(f'<blockquote>{c["quote"]}</blockquote>' if c.get("quote") else "")+'</article>'+(f'<section class="oth"><h2>ほかの事例</h2><ul class="cases grid">{"".join(map(card,o))}</ul></section>' if o else "")+f'</div></main>{band(p,"/")}'
       W(f'case/{c["slug"]}.html',page(m,f'{c["title"]}｜{c["name"]}｜Plan to {p["word"]}',c["summary"],"/"))
-  F={"logo.png":f"img/logo-{k}.png","favicon.png":S+"favicon-32.png","outfit.woff2":"img/outfit-latin-700-normal.woff2"}
+  F={"logo.png":f"img/logo-{k}.png","favicon.png":S+"favicon-32.png","urbanist.woff2":"img/urbanist-latin-900-normal.woff2"}
   if k in("media","marketing"): F["photo.jpg"]=S+"biz-toupla.jpg"
   for c in cases:
     if c.get("img") and c["img"] not in F: F[c["img"]]=S+c["img"]
