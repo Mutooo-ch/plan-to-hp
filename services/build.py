@@ -45,7 +45,7 @@ for k,p in P.items():
   worry='<ul class="lines">'+"".join(f'<li><h3>{t.replace("<br>","")}</h3><p>{d}</p></li>' for i,t,d in p["worry"])+f'</ul><p class="solve rv">そのお悩み、<br><b>Plan to {p["word"]}</b><span class="nb">が一緒に解決します。</span></p>'
   sv=f'<ul class="bento n{len(p["sv"])}">'+"".join(f'<li class="spot rv"><i class="dr">{ic(i)}</i><h3>{t}</h3><p>{d}</p></li>' for i,t,d in p["sv"])+'</ul>'
   why='<ol class="stack">'+"".join(f'<li style="--i:{n_-1}"><div class="sc"><div><span class="no" lang="en">{n_:02}</span><h3>{t}</h3><p>{d}</p></div><i class="dr">{ic(i)}</i></div></li>' for n_,(i,t,d) in enumerate(p["why"],1))+'</ol>'
-  flow='<ol class="flow">'+"".join(f'<li><span class="st" lang="en">{n_:02}</span><h3>{t}</h3><p>{d}</p></li>' for n_,(i,t,d) in enumerate(p["flow"],1))+'</ol>'
+  flow=f'<ol class="flow" style="--n:{len(p["flow"])}">'+"".join(f'<li><span class="st" lang="en">{n_:02}</span><h3>{t}</h3><p>{d}</p></li>' for n_,(i,t,d) in enumerate(p["flow"],1))+'</ol>'
   faq='<div class="faq rv">'+"".join(f'<details{" open" if n_==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for n_,(q,a) in enumerate(p["faq"]))+'</div>'
   ask=p.get("ask",f'導入するか決まっていなくても、<span class="nb">ご相談いただけます</span>')
   body=f'''<main id="top">
