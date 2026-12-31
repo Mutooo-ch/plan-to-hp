@@ -1,5 +1,5 @@
 /* メンバーのリンクページ（plan-to.com/姓-名）共通の見た目 */
-:root{color-scheme:light;--bg:#f6f4ef;--ink:#13233a;--accent:#e8542f;--band:#13233a;--bandInk:#fff;--card:#fff;--line:rgba(19,35,58,.14)}
+:root{color-scheme:light;--bg:#f6f4ef;--ink:#13233a;--accent:#e8542f;--band:#13233a;--bandInk:#fff;--accentInk:#fff;--card:#fff;--line:rgba(19,35,58,.14)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 a{color:inherit}
@@ -7,8 +7,12 @@ a{color:inherit}
 .hero .deco{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
 .org{position:relative;font-size:13px;font-weight:700;opacity:.85;margin:0 0 14px}
 .org a{text-decoration:none;border-bottom:1px solid currentColor}
+.org.logo{opacity:1}
+.org.logo a{display:inline-block;border:0}
+.org.logo img{display:block;width:176px;height:auto}
+.hero .mark{position:absolute;right:max(-125px,calc(50% - 400px));top:-34px;width:clamp(210px,40vw,300px);height:auto;opacity:.3;pointer-events:none}
 main{max-width:560px;margin:-64px auto 0;padding:0 16px 48px;position:relative}
-.avatar{width:128px;height:128px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--accent);color:var(--bandInk);font-size:48px;font-weight:900;border:5px solid var(--bg);overflow:hidden}
+.avatar{width:128px;height:128px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--accent);color:var(--accentInk);font-size:48px;font-weight:900;border:5px solid var(--bg);overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 h1{font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:900;text-align:center;margin:18px 0 4px}
 .kana{text-align:center;font-size:13px;opacity:.65;margin:0}
@@ -20,8 +24,10 @@ h1{font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:900;text-align:ce
 .lk{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 a.lk:hover,a.lk:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 var(--accent)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--bandInk)}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accentInk)}
 .ic svg{width:22px;height:22px}
+.ic.pic{background:#fff;border:1px solid var(--line)}
+.ic.pic img{width:28px;height:auto}
 .tx{flex:1;display:grid}
 .tx b{font-weight:700}
 .tx small{font-size:13px;opacity:.75;overflow-wrap:anywhere}

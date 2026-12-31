@@ -25,10 +25,10 @@
   ■ links の項目
       label 名前 / sub 小さい説明 / url 飛び先（空なら表示されない）
       email メールアドレス / tel 電話番号 / note 電話の下の注意書き
-      icon  web mail tel x line linkedin facebook instagram twitch media note other
+      icon  web mail tel x line linkedin facebook instagram twitch tiktok youtube media note other mark（会社の輪のマーク）
   ■ career の項目
       when 時期 / what 会社・役割 / text 内容 / now 今も続くものは true
-  ■ theme で配色を変えられます。avatar は画像の場所（空なら initial の文字）。
+  ■ theme で配色を変えられます。avatar は画像の場所（空なら initial の文字）。logo と mark は会社ロゴで、全員共通。
 -->
 <script type="application/json" id="profile">
 {
@@ -39,10 +39,12 @@
   "role": "取締役",
   "publicUrl": "https://plan-to.com/muto-kohei",
   "avatar": "assets/member-muto.jpg",
+  "logo": "assets/member-logo.png",
+  "mark": "assets/member-mark.png",
   "bio": "Plan toで、おでかけメディア「とうぷら」の基盤づくりとマーケティング戦略を担当しています。広告代理店のマーケティングコンサルタントを経て、グロース上場企業でメディア事業の責任者も務めています。",
   "theme": {
-    "band": "#13233a",
-    "bandInk": "#ffffff",
+    "band": "#dcebf7",
+    "bandInk": "#152348",
     "bg": "#f6f4ef",
     "ink": "#13233a",
     "accent": "#e8542f",
@@ -53,7 +55,7 @@
     {
       "title": "会社",
       "links": [
-        {"label": "株式会社Plan to", "sub": "会社ホームページ", "url": "https://plan-to.com", "icon": "web"}
+        {"label": "株式会社Plan to", "sub": "会社ホームページ", "url": "https://plan-to.com", "icon": "mark"}
       ]
     },
     {
@@ -78,7 +80,9 @@
       "title": "とうぷら",
       "links": [
         {"label": "とうぷら Webサイト", "sub": "東京のおでかけプランメディア", "url": "https://toupura.com/", "icon": "media"},
-        {"label": "とうぷら Instagram", "sub": "@plantotokyo", "url": "https://www.instagram.com/plantotokyo/", "icon": "instagram"}
+        {"label": "とうぷら Instagram", "sub": "@plantotokyo", "url": "https://www.instagram.com/plantotokyo/", "icon": "instagram"},
+        {"label": "とうぷら TikTok", "sub": "@plantotokyo", "url": "https://www.tiktok.com/@plantotokyo", "icon": "tiktok"},
+        {"label": "とうぷら YouTube", "url": "https://www.youtube.com/channel/UCToknflE-whTY1Cu3oUFo2g", "icon": "youtube"}
       ]
     },
     {

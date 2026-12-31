@@ -16,6 +16,8 @@ const ICON = {
   facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
   twitch: '<path d="M5 3h15v11l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15.5 8v4"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.8 2.2 4.7 5 5"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.3 9.2 4.7 2.8-4.7 2.8z"/>',
   media: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   note: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/>',
   other: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
@@ -23,7 +25,7 @@ const ICON = {
 const copy = v => `<button class="cp" type="button" data-copy="${esc(v)}">コピー</button>`;
 
 const item = L => {
-  const ic = `<span class="ic">${svg(ICON[L.icon] || ICON.other)}</span>`;
+  const ic = L.icon === 'mark' && P.mark ? `<span class="ic pic"><img src="${esc(P.mark)}" alt=""></span>` : `<span class="ic">${svg(ICON[L.icon] || ICON.other)}</span>`;
   const direct = L.tel ? ['tel:' + L.tel.replace(/[^\d+]/g, ''), L.tel] : L.email ? ['mailto:' + L.email, L.email] : null;
   if (direct) return `<div class="lk wrap">${ic}<span class="tx"><b>${esc(L.label)}</b><small><a href="${esc(direct[0])}">${esc(direct[1])}</a></small></span>${copy(direct[1])}${L.note ? `<p class="nt">${esc(L.note)}</p>` : ''}</div>`;
   if (!L.url) return '';
@@ -31,7 +33,10 @@ const item = L => {
 };
 const career = c => `<li${c.now ? ' class="now"' : ''}><span>${esc(c.when)}</span><b>${esc(c.what)}</b>${c.text ? `<p>${esc(c.text)}</p>` : ''}</li>`;
 
-$('org').innerHTML = `<a href="${esc(P.company.url)}">${esc(P.company.name)}</a>`;
+// logo（会社ロゴ）と mark（2つの輪）は、profile に画像の場所を書いたページだけに出る
+$('org').innerHTML = `<a href="${esc(P.company.url)}">${P.logo ? `<img src="${esc(P.logo)}" alt="${esc(P.company.name)}">` : esc(P.company.name)}</a>`;
+$('org').classList.toggle('logo', !!P.logo);
+if (P.mark) document.querySelector('.deco').outerHTML = `<img class="mark" src="${esc(P.mark)}" alt="">`;
 for (const k of ['name', 'kana', 'role', 'bio']) $(k).textContent = P[k] || '';
 $('avatar').innerHTML = P.avatar ? `<img src="${esc(P.avatar)}" alt="${esc(P.name)}">` : esc(P.initial);
 $('groups').innerHTML = P.groups.map(g => {
